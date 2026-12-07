@@ -25,7 +25,7 @@ desarrollados durante el curso Lenguajes Interpretados.
 |---|---|
 | Líder de Integración | Pendiente |
 | Auditor PEP 8 (1) | Pendiente |
-| Auditor PEP 8 (2) | Pendiente |
+| Auditor PEP 8 (2) | Paula Lopez |
 | Redactor Técnico | Pendiente |
 | Revisor de Calidad | Esteban Rincón |
 
