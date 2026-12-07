@@ -1,7 +1,6 @@
-
 """Tarea 3"""
 
-# PASO 1. DICCIONARIO ANIDADO CORREGIDO
+# Paso 1. Diccionario anidado corregido
 
 mppt_phocos = {
     "0x10": {
@@ -21,7 +20,7 @@ mppt_phocos = {
     },
 }
 
-# Nombres descriptivos para facilitar las consultas
+# Nombres descriptivos para facilitar las consultas.
 
 nombres_registros = {
     "0x10": "Voltaje del arreglo FV",
@@ -30,7 +29,7 @@ nombres_registros = {
 }
 
 
-# PASO 2. FUNCION DE CONSULTA SEGURA CON .get()
+# Paso 2. Función de consulta segura con .get().
 
 def consultar_registro(entrada):
     """Busca por direccion, nombre u origen y muestra los datos."""
@@ -50,13 +49,13 @@ def consultar_registro(entrada):
                 datos = registro
                 break
 
-    # Mostrar error si el registro no existe
+   # Buscar por nombre u origen si no coincide la dirección.
     if datos is None:
         print("\nERROR: No se encontro el registro solicitado.")
         print("Direcciones validas: " + ", ".join(mppt_phocos.keys()))
         return False
 
-    # Mostrar los parametros del registro encontrado
+    # Mostrar error si el registro no existe.
     print("\n--- REGISTRO ENCONTRADO ---")
     print(f"Direccion: {direccion}")
     print(f"Nombre: {nombres_registros.get(direccion, 'N/D')}")
@@ -67,7 +66,7 @@ def consultar_registro(entrada):
     return True
 
 
-# PASO 3. FUNCION PARA MOSTRAR EL MAPA COMPLETO
+# Paso 3. Función para mostrar el mapa completo.
 
 def mostrar_mapa_completo():
     """Presenta todos los registros de forma tabular."""
@@ -96,18 +95,17 @@ def mostrar_mapa_completo():
     print("=" * 91)
 
 
-# PASO 4. BUCLE PRINCIPAL DE CONSULTAS CONTROLADO
-
+# Paso 4. Bucle principal de consultas controlado.
 def main():
     """Permite un maximo de cinco consultas no vacias."""
 
     print("SISTEMA DE CONSULTA - CONTROLADOR SOLAR FOTOVOLTAICO")
     print("Tarea 3 - Lenguajes Interpretados")
 
-    # Mostrar todos los registros disponibles
+    # Mostrar todos los registros disponibles.
     mostrar_mapa_completo()
 
-    # Control numerico del ciclo de consultas
+    # Control numérico del ciclo de consultas.
     max_consultas = 5
     contador = 0
 
@@ -122,29 +120,29 @@ def main():
             "Ingrese un registro: "
         ).strip()
 
-        # Salida anticipada
+       # Salida anticipada.
         if entrada.casefold() == "salir":
             print("Finalizacion solicitada por el usuario.")
             break
 
-        # Validar que la entrada no este vacia
+        # Validar que la entrada no esté vacía.
         if not entrada:
             print("Debe ingresar una direccion o nombre.")
             print("Intente de nuevo.")
             continue
 
-        # Ejecutar consulta segura
+        # Ejecutar consulta segura.
         consultar_registro(entrada)
         contador += 1
 
-    # Mensajes de finalizacion
+    # Mensajes de finalización.
     if contador >= max_consultas:
         print(f"\nLimite de {max_consultas} consultas alcanzado.")
 
     print(f"Programa finalizado. Consultas realizadas: {contador}.")
 
 
-# PUNTO DE ENTRADA
+# Punto de entrada.
 
 if __name__ == "__main__":
     main()

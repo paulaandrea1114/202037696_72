@@ -1,4 +1,3 @@
-
 """Sistema simulado de gestión de energía solar fotovoltaica."""
 
 from control.control_baterias import monitorear_baterias
